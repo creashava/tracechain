@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login - The DevDragons</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400..900;1,400..900&amp;family=Work+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "background": "#14130f",
+                      "surface-bright": "#3b3934",
+                      "error-container": "#93000a",
+                      "tertiary-fixed": "#ffdbd0",
+                      "secondary-fixed": "#56ffa7",
+                      "on-primary-fixed-variant": "#584400",
+                      "on-error-container": "#ffdad6",
+                      "tertiary": "#ffb59d",
+                      "tertiary-container": "#ff8c65",
+                      "surface-container-low": "#1d1c17",
+                      "outline": "#99907e",
+                      "on-secondary-fixed": "#002110",
+                      "on-secondary-container": "#007243",
+                      "on-primary-fixed": "#241a00",
+                      "on-tertiary-fixed-variant": "#832600",
+                      "on-surface": "#e7e2da",
+                      "on-secondary-fixed-variant": "#00522f",
+                      "surface-container-lowest": "#0f0e0a",
+                      "secondary-container": "#19ff9d",
+                      "tertiary-fixed-dim": "#ffb59d",
+                      "primary-fixed-dim": "#e6c364",
+                      "secondary-fixed-dim": "#00e38a",
+                      "surface-tint": "#e6c364",
+                      "secondary": "#f5fff4",
+                      "error": "#ffb4ab",
+                      "surface-container": "#21201b",
+                      "primary-container": "#c9a84c",
+                      "surface-dim": "#14130f",
+                      "on-tertiary": "#5d1900",
+                      "surface-variant": "#36352f",
+                      "on-primary": "#3d2e00",
+                      "outline-variant": "#4d4637",
+                      "inverse-primary": "#755b00",
+                      "primary-fixed": "#ffe08f",
+                      "on-background": "#e7e2da",
+                      "surface": "#14130f",
+                      "surface-container-high": "#2b2a25",
+                      "on-surface-variant": "#d0c5b2",
+                      "on-secondary": "#00391f",
+                      "primary": "#e6c364",
+                      "inverse-on-surface": "#32302b",
+                      "on-primary-container": "#503d00",
+                      "on-tertiary-container": "#772200",
+                      "surface-container-highest": "#36352f",
+                      "on-error": "#690005",
+                      "inverse-surface": "#e7e2da",
+                      "on-tertiary-fixed": "#390c00"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "sm": "8px",
+                      "gutter": "24px",
+                      "xs": "4px",
+                      "margin": "32px",
+                      "md": "16px",
+                      "unit": "4px",
+                      "lg": "24px",
+                      "container-max": "1280px",
+                      "xl": "40px"
+              },
+              "fontFamily": {
+                      "headline-lg": [
+                              "Noto Serif"
+                      ],
+                      "body-md": [
+                              "Work Sans"
+                      ],
+                      "label-sm": [
+                              "Work Sans"
+                      ],
+                      "label-lg": [
+                              "Work Sans"
+                      ],
+                      "body-sm": [
+                              "Work Sans"
+                      ],
+                      "display-lg": [
+                              "Noto Serif"
+                      ],
+                      "body-lg": [
+                              "Work Sans"
+                      ],
+                      "display-md": [
+                              "Noto Serif"
+                      ],
+                      "headline-md": [
+                              "Noto Serif"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.03em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "label-lg": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-md": [
+                              "36px",
+                              {
+                                      "lineHeight": "44px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "22px",
+                              {
+                                      "lineHeight": "30px",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col lg:flex-row font-body-md overflow-hidden">
+<!-- Left Panel: Branding & Visuals (Hidden on smaller screens) -->
+<div class="hidden lg:flex w-1/2 relative bg-surface-container-lowest border-r border-outline-variant flex-col justify-between p-margin">
+<!-- Animated / Texture Background Layer -->
+<div class="absolute inset-0 z-0 overflow-hidden">
+<img alt="Background Texture" class="w-full h-full object-cover opacity-10 mix-blend-luminosity" data-alt="Abstract dark forest green background with faint, glowing gold network nodes connected by lines, overlaying a subtle pattern of ancient Sanskrit geometric yantras." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbfjPHlJD_GDzqChaKqJ87Bqmn_ZKulWmPzTG9MxFJCbAT2SNLdrauyW3yc6NSJ6rKab4UT51nRtDRESV-GcpGHh5JsDZr2Il-e6L5cBAuAHZ9lQXauOlYYX9_WQ1phcPtDn1SCLE4j0X7v0bmIKFVTAT2ft8DchtyVEmavLa05ZPXGeCicrOdwn9SQnbTWftckaKZRZlLt-1oHOJ67nG0JD0z-yZSQFKiHXHn17dPFKKML6Mhe3PA4XGyNYE6DazJfnlX9ZJc"/>
+<div class="absolute inset-0 bg-gradient-to-br from-surface-container-lowest/80 via-transparent to-surface-container-lowest/90"></div>
+</div>
+<!-- Branding Header -->
+<div class="relative z-10 flex items-center gap-md pt-lg">
+<div class="w-12 h-12 rounded-lg border border-primary-container flex items-center justify-center bg-surface-container-lowest shadow-[0_0_15px_rgba(201,168,76,0.15)]">
+<span class="material-symbols-outlined text-primary-container text-2xl" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<h1 class="font-display-md text-display-md text-primary-container tracking-tight">The DevDragons</h1>
+</div>
+<!-- Tagline & Core Value -->
+<div class="relative z-10 mb-xl pb-xl">
+<p class="font-display-lg text-display-lg text-on-surface mb-md">From Farm. To Verified.</p>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md border-l-2 border-primary-container pl-md">
+                Securing the provenance of organic assets through an immutable, digitally dharmic ledger. Authenticate to sync your nodes.
+            </p>
+</div>
+<!-- Decorative Footer Element -->
+<div class="relative z-10 flex items-center gap-sm text-outline font-label-sm text-label-sm tracking-widest pb-lg uppercase">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+<span>Vedic Blockchain Protocol v2.4</span>
+</div>
+</div>
+<!-- Right Panel: Login Form & Actions -->
+<div class="w-full lg:w-1/2 flex items-center justify-center p-gutter md:p-margin bg-background relative overflow-y-auto">
+<div class="w-full max-w-[460px] space-y-xl">
+<!-- Mobile Logo Header (Visible only on small screens) -->
+<div class="lg:hidden flex flex-col items-center mb-xl">
+<div class="w-16 h-16 rounded-lg border border-primary-container flex items-center justify-center bg-surface-container mb-sm shadow-[0_0_15px_rgba(201,168,76,0.15)]">
+<span class="material-symbols-outlined text-primary-container text-3xl" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary-container tracking-tight">The DevDragons</h1>
+</div>
+<!-- Header -->
+<div class="space-y-sm">
+<h2 class="font-display-md text-display-md text-on-surface">Access Ledger</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Provide your credentials to decrypt your dashboard.</p>
+</div>
+<!-- Interactive Form Area -->
+<form class="space-y-lg" onsubmit="return navigateByRole(event)">
+<!-- Role Selection (Bento Grid Style) -->
+<div class="space-y-sm">
+<span class="font-label-sm text-label-sm text-outline tracking-widest uppercase">Select Node Entity</span>
+<div class="grid grid-cols-2 gap-sm">
+<!-- Active Role -->
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" name="role" type="radio" value="farmer"/>
+<div class="flex flex-col items-center justify-center p-md rounded-lg border border-primary-container bg-primary-container/10 text-primary-container shadow-[0_0_10px_rgba(201,168,76,0.1)] transition-all">
+<span class="material-symbols-outlined mb-xs text-2xl">agriculture</span>
+<span class="font-label-lg text-label-lg">Farmer</span>
+</div>
+</label>
+<!-- Inactive Roles -->
+<label class="cursor-pointer">
+<input class="peer sr-only" name="role" type="radio" value="collector"/>
+<div class="flex flex-col items-center justify-center p-md rounded-lg border border-outline-variant bg-surface-container-low text-on-surface-variant peer-checked:border-primary-container peer-checked:bg-primary-container/10 peer-checked:text-primary-container hover:border-outline hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined mb-xs text-2xl">inventory_2</span>
+<span class="font-label-lg text-label-lg">Collector</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="role" type="radio" value="manufacturer"/>
+<div class="flex flex-col items-center justify-center p-md rounded-lg border border-outline-variant bg-surface-container-low text-on-surface-variant peer-checked:border-primary-container peer-checked:bg-primary-container/10 peer-checked:text-primary-container hover:border-outline hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined mb-xs text-2xl">factory</span>
+<span class="font-label-lg text-label-lg">Manufacturer</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="role" type="radio" value="consumer"/>
+<div class="flex flex-col items-center justify-center p-md rounded-lg border border-outline-variant bg-surface-container-low text-on-surface-variant peer-checked:border-primary-container peer-checked:bg-primary-container/10 peer-checked:text-primary-container hover:border-outline hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined mb-xs text-2xl">local_mall</span>
+<span class="font-label-lg text-label-lg">Consumer</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Input Fields -->
+<div class="space-y-md">
+<div class="relative">
+<label class="absolute -top-2 left-3 bg-background px-1 font-label-sm text-label-sm text-primary-container z-10" for="wallet_id">Wallet Address / ID</label>
+<div class="flex items-center border border-outline-variant rounded-lg bg-surface-container-low focus-within:border-primary-container focus-within:ring-1 focus-within:ring-primary-container transition-all">
+<span class="material-symbols-outlined text-outline pl-md">account_balance_wallet</span>
+<input class="w-full bg-transparent border-none text-on-surface font-body-md py-md px-sm focus:ring-0 placeholder:text-outline/50" id="wallet_id" placeholder="0x..." required="" type="text"/>
+</div>
+</div>
+<div class="relative mt-md">
+<label class="absolute -top-2 left-3 bg-background px-1 font-label-sm text-label-sm text-outline z-10" for="private_key">Private Key</label>
+<div class="flex items-center border border-outline-variant rounded-lg bg-surface-container-low focus-within:border-primary-container focus-within:ring-1 focus-within:ring-primary-container transition-all">
+<span class="material-symbols-outlined text-outline pl-md">key</span>
+<input class="w-full bg-transparent border-none text-on-surface font-body-md py-md px-sm focus:ring-0 placeholder:text-outline/50" id="private_key" placeholder="••••••••••••" required="" type="password"/>
+</div>
+</div>
+</div>
+<!-- Utilities (Remember & Forgot) -->
+<div class="flex items-center justify-between">
+<label class="flex items-center gap-xs cursor-pointer group">
+<input class="w-4 h-4 rounded border-outline-variant bg-surface-container text-primary-container focus:ring-primary-container focus:ring-offset-background" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Retain Session</span>
+</label>
+<a class="font-label-sm text-label-sm text-primary-container hover:text-primary transition-colors underline underline-offset-4 decoration-primary-container/30 hover:decoration-primary" href="#">Recover Seed Phrase</a>
+</div>
+<!-- CTA -->
+<button class="w-full bg-primary-container text-on-primary-container font-label-lg text-label-lg tracking-widest py-md rounded-lg flex items-center justify-center gap-sm hover:bg-primary transition-colors shadow-[0_4px_14px_rgba(201,168,76,0.2)]" type="submit">
+                    ENTER LEDGER
+                    <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</form>
+<!-- Bottom Context -->
+<div class="pt-lg border-t border-outline-variant/30 text-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Not registered on the protocol? 
+                    <a class="text-primary-container hover:text-primary font-label-sm text-label-sm tracking-wide transition-colors" href="#">Initiate Genesis Block</a>
+</p>
+</div>
+</div>
+</div>
+<script>
+async function navigateByRole(e) {
+    e.preventDefault();
+    const role = document.querySelector('input[name="role"]:checked')?.value;
+    const walletId = document.getElementById('wallet_id')?.value || '';
+    const privateKey = document.getElementById('private_key')?.value || '';
+    const btn = e.target.querySelector('button[type="submit"]');
+    
+    // Show loading state
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<span class="material-symbols-outlined animate-spin text-sm">progress_activity</span> Authenticating...';
+    btn.disabled = true;
+    
+    // Remove any existing error
+    const existingError = document.getElementById('login-error');
+    if (existingError) existingError.remove();
+    
+    try {
+        const res = await fetch('/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ role, wallet_id: walletId, private_key: privateKey })
+        });
+        const data = await res.json();
+        
+        if (!res.ok) {
+            throw new Error(data.detail || 'Authentication failed');
+        }
+        
+        // Store role in sessionStorage for other pages
+        sessionStorage.setItem('ayur_role', role);
+        sessionStorage.setItem('ayur_wallet', walletId);
+        
+        // Redirect
+        window.location.href = data.redirect || '/farmer.html';
+    } catch (err) {
+        // Show error toast
+        const errorDiv = document.createElement('div');
+        errorDiv.id = 'login-error';
+        errorDiv.className = 'mt-4 p-3 bg-[#FF6B35]/10 border border-[#FF6B35]/30 rounded text-[#FF6B35] font-body-sm text-body-sm text-center';
+        errorDiv.textContent = err.message;
+        btn.closest('form').appendChild(errorDiv);
+        
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+    }
+    return false;
+}
+</script>
+</body></html>

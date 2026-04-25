@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manufacturer Dashboard - The DevDragons</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;600;700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#0A1F0E",
+                        "surface-bright": "#123018",
+                        "error-container": "#93000a",
+                        "tertiary-fixed": "#ffdbd0",
+                        "secondary-fixed": "#56ffa7",
+                        "on-primary-fixed-variant": "#584400",
+                        "on-error-container": "#ffdad6",
+                        "tertiary": "#ffb59d",
+                        "tertiary-container": "#ff8c65",
+                        "surface-container-low": "#0A1F0E",
+                        "outline": "#99907e",
+                        "on-secondary-fixed": "#002110",
+                        "on-secondary-container": "#007243",
+                        "on-primary-fixed": "#241a00",
+                        "on-tertiary-fixed-variant": "#832600",
+                        "on-surface": "#e7e2da",
+                        "on-secondary-fixed-variant": "#00522f",
+                        "surface-container-lowest": "#061308",
+                        "secondary-container": "#19ff9d",
+                        "tertiary-fixed-dim": "#ffb59d",
+                        "primary-fixed-dim": "#e6c364",
+                        "secondary-fixed-dim": "#00e38a",
+                        "surface-tint": "#C9A84C",
+                        "secondary": "#f5fff4",
+                        "error": "#ffb4ab",
+                        "surface-container": "#0D2812",
+                        "primary-container": "#C9A84C",
+                        "surface-dim": "#0A1F0E",
+                        "on-tertiary": "#5d1900",
+                        "surface-variant": "#1A3D22",
+                        "on-primary": "#3d2e00",
+                        "outline-variant": "#4d4637",
+                        "inverse-primary": "#755b00",
+                        "primary-fixed": "#ffe08f",
+                        "on-background": "#e7e2da",
+                        "surface": "#0A1F0E",
+                        "surface-container-high": "#123018",
+                        "on-surface-variant": "#d0c5b2",
+                        "on-secondary": "#00391f",
+                        "primary": "#C9A84C",
+                        "inverse-on-surface": "#32302b",
+                        "on-primary-container": "#503d00",
+                        "on-tertiary-container": "#772200",
+                        "surface-container-highest": "#1A3D22",
+                        "on-error": "#690005",
+                        "inverse-surface": "#e7e2da",
+                        "on-tertiary-fixed": "#390c00",
+                        "verified-green": "#00FF9C"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "margin": "32px",
+                        "md": "16px",
+                        "unit": "4px",
+                        "lg": "24px",
+                        "container-max": "1280px",
+                        "xl": "40px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Noto Serif"],
+                        "body-md": ["Work Sans"],
+                        "label-sm": ["Work Sans"],
+                        "label-lg": ["Work Sans"],
+                        "body-sm": ["Work Sans"],
+                        "display-lg": ["Noto Serif"],
+                        "body-lg": ["Work Sans"],
+                        "display-md": ["Noto Serif"],
+                        "headline-md": ["Noto Serif"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "500"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "display-md": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-md": ["22px", {"lineHeight": "30px", "fontWeight": "500"}]
+                    },
+                    "backgroundImage": {
+                        'sanskrit-pattern': 'url("data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath d=\'M30 0l30 30-30 30L0 30z\' fill=\'%23C9A84C\' fill-opacity=\'0.02\' fill-rule=\'evenodd\'/%3E%3C/svg%3E")'
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(201, 168, 76, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(201, 168, 76, 0.2);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex antialiased bg-sanskrit-pattern">
+<!-- SideNavBar -->
+<nav class="h-screen w-64 fixed left-0 top-0 bg-[#0A1F0E] text-[#C9A84C] font-sans text-sm uppercase tracking-wider border-r border-[#C9A84C]/20 flex flex-col py-6 z-40 hidden md:flex">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-4 mb-2">
+<div class="w-10 h-10 rounded-full border border-primary flex items-center justify-center overflow-hidden bg-surface-variant shrink-0">
+<img alt="Golden Mandala Logo" class="w-full h-full object-cover" data-alt="Intricate golden mandala symbol on dark green background, high contrast, elegant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIXtKM0tjCOhGAPz2b7BuEi8F0G9XZbgr0UcTJymKvuYzRV_ys_iNoi0_vjc_b0TP6SIq0aJ0XzCVc70kPpnnURjnzTUEUswF0F6T_M1p_tSLkX9llzt2zvdQyAKK0kfCJkPae7yewMmp0OgrwqFIqlNR6QjN1hcOUEpXJQY4k49xb3bK0zrHhUp-0iZm2INZpab-CjHWd6AoZpuzCe0Cx3pqWkbiQJGYxYVOpET4yMU1wOupfJXipKok9NATzHtRtgW3AD1hN"/>
+</div>
+<div>
+<h1 class="text-[#C9A84C] font-serif font-bold text-lg leading-tight">The DevDragons</h1>
+<span class="text-xs text-primary/60">Vedic Blockchain Protocol</span>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar px-3">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-[#C9A84C]/60 hover:bg-[#C9A84C]/5 hover:text-[#C9A84C] transition-all group" href="farmer.html">
+<span class="material-symbols-outlined text-xl group-hover:translate-x-1 duration-200">agriculture</span>
+<span>Farmer</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 bg-[#C9A84C]/10 text-[#C9A84C] border-r-2 border-[#C9A84C] font-bold transition-all group" href="manufacturer.html">
+<span class="material-symbols-outlined text-xl group-hover:translate-x-1 duration-200">factory</span>
+<span>Manufacturer</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-[#C9A84C]/60 hover:bg-[#C9A84C]/5 hover:text-[#C9A84C] transition-all group" href="consumer.html">
+<span class="material-symbols-outlined text-xl group-hover:translate-x-1 duration-200">verified_user</span>
+<span>Consumer</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-[#C9A84C]/60 hover:bg-[#C9A84C]/5 hover:text-[#C9A84C] transition-all group" href="analytics.html">
+<span class="material-symbols-outlined text-xl group-hover:translate-x-1 duration-200">monitoring</span>
+<span>Analytics</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-[#C9A84C]/60 hover:bg-[#C9A84C]/5 hover:text-[#C9A84C] transition-all group" href="login.html">
+<span class="material-symbols-outlined text-xl group-hover:translate-x-1 duration-200">logout</span>
+<span>Logout</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="px-6 mt-auto pt-6">
+<button class="w-full py-3 border border-primary text-primary hover:bg-primary hover:text-on-primary transition-colors font-label-lg rounded">
+                Sync Ledger
+            </button>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 md:ml-64 flex flex-col min-h-screen relative">
+<!-- TopAppBar -->
+<header class="bg-[#0A1F0E] text-[#C9A84C] font-serif tracking-tight w-full top-0 z-50 border-b border-[#C9A84C]/20 shadow-[0_4px_20px_rgba(0,0,0,0.5)] flex justify-between items-center h-16 px-8 sticky">
+<div class="flex items-center md:hidden">
+<span class="text-xl font-serif font-bold text-[#C9A84C] tracking-widest">The DevDragons</span>
+</div>
+<div class="hidden md:flex items-center opacity-0 pointer-events-none">
+<!-- Spacer for web -->
+<span class="text-xl font-serif font-bold text-[#C9A84C] tracking-widest">The DevDragons</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-primary/50 text-sm">search</span>
+<input class="bg-surface-variant border border-primary/20 rounded pl-9 pr-4 py-1.5 text-sm font-body-sm text-on-surface focus:border-verified-green focus:ring-1 focus:ring-verified-green/50 focus:outline-none w-64 transition-colors placeholder:text-primary/30" placeholder="Search the Ledger..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#C9A84C]/70 hover:text-[#00FF9C] transition-colors cursor-pointer active:opacity-80">account_balance_wallet</span>
+<div class="relative">
+<span class="material-symbols-outlined text-[#C9A84C]/70 hover:text-[#00FF9C] transition-colors cursor-pointer active:opacity-80">notifications</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-verified-green rounded-full shadow-[0_0_8px_#00FF9C]"></span>
+</div>
+<span class="material-symbols-outlined text-[#C9A84C]/70 hover:text-[#00FF9C] transition-colors cursor-pointer active:opacity-80">settings</span>
+</div>
+</div>
+</header>
+<!-- Main Dashboard Canvas -->
+<main class="flex-1 p-6 md:p-8 space-y-8 overflow-x-hidden">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-primary/10 pb-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary flex items-center gap-3">
+                        Manufacturer Protocol
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-verified-green/30 bg-verified-green/10 text-verified-green font-label-sm text-xs uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-verified-green animate-pulse"></span>
+                            Live Ledger
+                        </span>
+</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Manage processing logs, generate sacred seals, and analyze supply dharma.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 border border-primary/30 text-primary font-label-lg rounded hover:bg-primary/10 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">download</span>
+                        Export Manifest
+                    </button>
+<button class="px-4 py-2 bg-primary text-on-primary font-label-lg rounded hover:bg-primary/90 transition-colors flex items-center gap-2 shadow-[0_0_15px_rgba(201,168,76,0.3)]">
+<span class="material-symbols-outlined text-sm">add_circle</span>
+                        New Batch
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Incoming Batches List (Span 4) -->
+<div class="lg:col-span-4 bg-surface-container rounded-lg border border-primary/20 flex flex-col h-[500px] overflow-hidden shadow-lg relative">
+<div class="absolute inset-0 bg-gradient-to-b from-surface-variant/20 to-transparent pointer-events-none"></div>
+<div class="p-4 border-b border-primary/10 flex justify-between items-center relative z-10 bg-surface-container/95 backdrop-blur-sm">
+<h3 class="font-headline-md text-body-lg text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">inventory_2</span>
+                            Incoming Batches
+                        </h3>
+<span class="text-xs font-label-sm text-on-surface-variant">Awaiting Processing</span>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-2 space-y-2 relative z-10">
+<!-- Batch Item 1 -->
+<div class="p-3 rounded border border-primary/10 bg-surface hover:border-primary/40 transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-lg text-primary group-hover:text-verified-green transition-colors">B-7892-A</span>
+<span class="font-label-sm text-on-surface-variant text-[10px] uppercase">Today, 08:30</span>
+</div>
+<div class="font-body-sm text-on-surface mb-1">Ashwagandha Root (Raw)</div>
+<div class="flex justify-between items-center mt-3">
+<span class="text-xs text-on-surface-variant">Origin: Kerala Farm #4</span>
+<span class="inline-block w-2 h-2 rounded-full bg-error" title="Action Required"></span>
+</div>
+</div>
+<!-- Batch Item 2 -->
+<div class="p-3 rounded border border-primary bg-surface/80 relative overflow-hidden group cursor-pointer">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<div class="flex justify-between items-start mb-2 pl-2">
+<span class="font-label-lg text-primary flex items-center gap-1">
+                                    B-7891-K
+                                    <span class="material-symbols-outlined text-[12px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+</span>
+<span class="font-label-sm text-on-surface-variant text-[10px] uppercase">Yesterday</span>
+</div>
+<div class="font-body-sm text-on-surface mb-1 pl-2">Brahmi Leaves (Dried)</div>
+<div class="flex justify-between items-center mt-3 pl-2">
+<span class="text-xs text-on-surface-variant">Origin: Himalayan Co-op</span>
+<span class="inline-block w-2 h-2 rounded-full bg-verified-green shadow-[0_0_5px_#00FF9C]" title="Ready to Process"></span>
+</div>
+</div>
+<!-- Batch Item 3 -->
+<div class="p-3 rounded border border-primary/10 bg-surface hover:border-primary/40 transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-lg text-primary group-hover:text-verified-green transition-colors">B-7890-C</span>
+<span class="font-label-sm text-on-surface-variant text-[10px] uppercase">Oct 12</span>
+</div>
+<div class="font-body-sm text-on-surface mb-1">Tulsi Extract Base</div>
+<div class="flex justify-between items-center mt-3">
+<span class="text-xs text-on-surface-variant">Origin: Internal Vault</span>
+<span class="inline-block w-2 h-2 rounded-full bg-outline" title="Pending QA"></span>
+</div>
+</div>
+</div>
+<div class="p-3 border-t border-primary/10 text-center relative z-10 bg-surface-container/95">
+<button class="text-xs font-label-lg text-primary/70 hover:text-primary uppercase tracking-wider transition-colors">View All Archive</button>
+</div>
+</div>
+<!-- Processing Log Form (Span 8) -->
+<div class="lg:col-span-8 bg-surface-container rounded-lg border border-primary/30 p-6 shadow-[inset_0_0_40px_rgba(201,168,76,0.03)] relative overflow-hidden flex flex-col h-[500px]">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-[80px] pointer-events-none"></div>
+<div class="flex justify-between items-center mb-6 relative z-10 border-b border-primary/10 pb-4">
+<div>
+<h3 class="font-headline-md text-headline-md text-primary">Formulation Log: B-7891-K</h3>
+<span class="font-body-sm text-on-surface-variant">Record transformation ritual parameters for ledger entry.</span>
+</div>
+<div class="w-12 h-12 rounded border border-primary/30 flex items-center justify-center bg-surface-variant">
+<span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">science</span>
+</div>
+</div>
+<form class="space-y-5 relative z-10 flex-1 overflow-y-auto custom-scrollbar pr-2">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<div>
+<label class="block font-label-sm text-primary/80 mb-1.5 uppercase">Process Type</label>
+<select class="w-full bg-surface border border-primary/20 rounded px-3 py-2 text-on-surface font-body-sm focus:border-verified-green focus:ring-1 focus:ring-verified-green/50 focus:outline-none appearance-none">
+<option>Aqueous Extraction (Kwatha)</option>
+<option>Oil Infusion (Taila)</option>
+<option>Powder Grinding (Churna)</option>
+</select>
+</div>
+<div>
+<label class="block font-label-sm text-primary/80 mb-1.5 uppercase">Operator Seal</label>
+<input class="w-full bg-surface-variant/50 border border-primary/10 rounded px-3 py-2 text-primary/50 font-body-sm font-mono" disabled="" type="text" value="0x7F...3B9A"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+<div>
+<label class="block font-label-sm text-primary/80 mb-1.5 uppercase">Temp (°C)</label>
+<input class="w-full bg-surface border border-primary/20 rounded px-3 py-2 text-on-surface font-body-sm focus:border-verified-green focus:ring-1 focus:ring-verified-green/50 focus:outline-none" placeholder="e.g. 85" type="number"/>
+</div>
+<div>
+<label class="block font-label-sm text-primary/80 mb-1.5 uppercase">Duration (hrs)</label>
+<input class="w-full bg-surface border border-primary/20 rounded px-3 py-2 text-on-surface font-body-sm focus:border-verified-green focus:ring-1 focus:ring-verified-green/50 focus:outline-none" placeholder="e.g. 4.5" type="number"/>
+</div>
+<div>
+<label class="block font-label-sm text-primary/80 mb-1.5 uppercase">Yield (kg)</label>
+<input class="w-full bg-surface border border-primary/20 rounded px-3 py-2 text-on-surface font-body-sm focus:border-verified-green focus:ring-1 focus:ring-verified-green/50 focus:outline-none" placeholder="e.g. 12" type="number"/>
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-primary/80 mb-1.5 uppercase">Vedic Mantras / Notes (Optional)</label>
+<textarea class="w-full bg-surface border border-primary/20 rounded px-3 py-2 text-on-surface font-body-sm focus:border-verified-green focus:ring-1 focus:ring-verified-green/50 focus:outline-none resize-none placeholder:text-on-surface-variant/40" placeholder="Enter process observations..." rows="3"></textarea>
+</div>
+</form>
+<div class="pt-4 border-t border-primary/10 mt-4 relative z-10 flex justify-end gap-4">
+<button class="px-6 py-2 border border-primary text-primary font-label-lg rounded hover:bg-primary/10 transition-colors">
+                            Save Draft
+                        </button>
+<button class="px-6 py-2 bg-primary text-on-primary font-label-lg rounded hover:bg-primary/90 transition-colors flex items-center gap-2 shadow-[0_0_15px_rgba(201,168,76,0.2)]">
+<span class="material-symbols-outlined text-sm">enhanced_encryption</span>
+                            Sign &amp; Commit to Ledger
+                        </button>
+</div>
+</div>
+<!-- Bulk QR Generator (Span 6) -->
+<div class="lg:col-span-6 bg-surface-container rounded-lg border border-primary/20 p-6 flex flex-col h-[400px]">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline-md text-body-lg text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+                            Sacred Seals Generator
+                        </h3>
+<span class="px-2 py-1 bg-surface-variant border border-primary/20 rounded text-xs text-primary font-mono">Lot: L-889</span>
+</div>
+<div class="flex items-end gap-4 mb-6">
+<div class="flex-1">
+<label class="block font-label-sm text-primary/80 mb-1.5 uppercase">Quantity to Generate</label>
+<div class="flex bg-surface border border-primary/20 rounded overflow-hidden">
+<button class="px-3 py-1 bg-surface-variant hover:bg-primary/10 text-primary border-r border-primary/20 transition-colors">-</button>
+<input class="w-full bg-transparent text-center text-on-surface font-body-md focus:outline-none border-none py-1" type="text" value="12"/>
+<button class="px-3 py-1 bg-surface-variant hover:bg-primary/10 text-primary border-l border-primary/20 transition-colors">+</button>
+</div>
+</div>
+<button class="px-4 py-2 border border-verified-green/50 text-verified-green font-label-lg rounded hover:bg-verified-green/10 transition-colors h-[34px] flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">autorenew</span>
+                            Generate
+                        </button>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar pr-2 border border-primary/10 rounded bg-surface p-4">
+<div class="grid grid-cols-4 gap-4">
+<!-- QR Codes placeholders -->
+<div class="aspect-square bg-surface-variant border border-primary/30 rounded flex items-center justify-center p-2 relative group cursor-pointer hover:border-primary transition-colors">
+<div class="w-full h-full border border-primary border-dashed opacity-50"></div>
+<span class="absolute bottom-1 right-1 text-[8px] font-mono text-primary/50">001</span>
+</div>
+<div class="aspect-square bg-surface-variant border border-primary/30 rounded flex items-center justify-center p-2 relative group cursor-pointer hover:border-primary transition-colors">
+<div class="w-full h-full border border-primary border-dashed opacity-50"></div>
+<span class="absolute bottom-1 right-1 text-[8px] font-mono text-primary/50">002</span>
+</div>
+<div class="aspect-square bg-surface-variant border border-primary/30 rounded flex items-center justify-center p-2 relative group cursor-pointer hover:border-primary transition-colors">
+<div class="w-full h-full border border-primary border-dashed opacity-50"></div>
+<span class="absolute bottom-1 right-1 text-[8px] font-mono text-primary/50">003</span>
+</div>
+<div class="aspect-square bg-surface-variant border border-primary/30 rounded flex items-center justify-center p-2 relative group cursor-pointer hover:border-primary transition-colors">
+<div class="w-full h-full border border-primary border-dashed opacity-50"></div>
+<span class="absolute bottom-1 right-1 text-[8px] font-mono text-primary/50">004</span>
+</div>
+<div class="aspect-square bg-surface-variant border border-primary/30 rounded flex items-center justify-center p-2 relative group cursor-pointer hover:border-primary transition-colors">
+<div class="w-full h-full border border-primary border-dashed opacity-50"></div>
+<span class="absolute bottom-1 right-1 text-[8px] font-mono text-primary/50">005</span>
+</div>
+<div class="aspect-square bg-surface-variant border border-primary/30 rounded flex items-center justify-center p-2 relative group cursor-pointer hover:border-primary transition-colors">
+<div class="w-full h-full border border-primary border-dashed opacity-50"></div>
+<span class="absolute bottom-1 right-1 text-[8px] font-mono text-primary/50">006</span>
+</div>
+<div class="aspect-square bg-surface-variant border border-primary/30 rounded flex items-center justify-center p-2 relative group cursor-pointer hover:border-primary transition-colors">
+<div class="w-full h-full border border-primary border-dashed opacity-50"></div>
+<span class="absolute bottom-1 right-1 text-[8px] font-mono text-primary/50">007</span>
+</div>
+<div class="aspect-square bg-surface-variant border border-primary/30 rounded flex items-center justify-center p-2 relative group cursor-pointer hover:border-primary transition-colors">
+<div class="w-full h-full border border-primary border-dashed opacity-50"></div>
+<span class="absolute bottom-1 right-1 text-[8px] font-mono text-primary/50">008</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Supply Chain Analytics (Span 6) -->
+<div class="lg:col-span-6 bg-surface-container rounded-lg border border-primary/20 p-6 flex flex-col h-[400px] relative overflow-hidden">
+<div class="absolute bottom-0 right-0 w-32 h-32 opacity-10 pointer-events-none">
+<img alt="Abstract Data Chart" class="w-full h-full object-cover mix-blend-screen" data-alt="Abstract geometric line chart glowing softly in dark green environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOv33k3Vga5YsFKgtNgK-PD12t-MqKuH5FOM9y-Gn-I1EqS0LtXdm9YadHteG6YixQ_mP3tOogP1UWtQ6ilmZE2vY5REHRma-akEbPBAxqawb-5TJWbaD1t1Pg33WIxpPO5gZd_l14rnj5qw9RG0NniYot3larwLYTzfEfLtfCsgMl0i_SA1lVDvGhcQdka-2nHsCjwKNRgHqHLVOGZfWL3LDIPs0iJVE_clgG2dRtwf4fUrCagQ5Qr-Y8AfMJxYBeCg80FNiu"/>
+</div>
+<div class="flex justify-between items-start mb-6 z-10 relative">
+<div>
+<h3 class="font-headline-md text-body-lg text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">monitoring</span>
+                                Processing Volume
+                            </h3>
+<span class="text-xs font-label-sm text-on-surface-variant">Trailing 7 Days (kg)</span>
+</div>
+<select class="bg-surface-variant border border-primary/20 rounded px-2 py-1 text-primary text-xs focus:outline-none appearance-none">
+<option>This Week</option>
+<option>This Month</option>
+</select>
+</div>
+<!-- Faux Line Chart Area -->
+<div class="flex-1 relative border-l border-b border-primary/20 z-10 mx-4 mb-4 mt-2">
+<!-- Y-Axis Labels -->
+<div class="absolute -left-6 bottom-0 top-0 flex flex-col justify-between text-[10px] text-primary/50 font-mono py-1">
+<span>100</span>
+<span>75</span>
+<span>50</span>
+<span>25</span>
+</div>
+<!-- Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+<div class="w-full border-t border-primary/5 h-0"></div>
+<div class="w-full border-t border-primary/5 h-0"></div>
+<div class="w-full border-t border-primary/5 h-0"></div>
+<div class="w-full h-0"></div>
+</div>
+<!-- Chart SVG -->
+<svg class="w-full h-full absolute inset-0 overflow-visible" preserveaspectratio="none" viewbox="0 0 100 100">
+<!-- Line -->
+<polyline fill="none" points="0,80 16,65 33,70 50,40 66,45 83,20 100,10" stroke="#00FF9C" stroke-width="2" vector-effect="non-scaling-stroke"></polyline>
+<!-- Area Gradient -->
+<polygon fill="url(#chartGrad)" opacity="0.2" points="0,80 16,65 33,70 50,40 66,45 83,20 100,10 100,100 0,100"></polygon>
+<!-- Data Points -->
+<circle class="cursor-pointer hover:r-4 transition-all" cx="50" cy="40" fill="#0A1F0E" r="3" stroke="#00FF9C" stroke-width="2" vector-effect="non-scaling-stroke"></circle>
+<circle class="cursor-pointer hover:r-4 transition-all" cx="83" cy="20" fill="#0A1F0E" r="3" stroke="#00FF9C" stroke-width="2" vector-effect="non-scaling-stroke"></circle>
+<circle cx="100" cy="10" fill="#00FF9C" r="4" stroke="#0A1F0E" stroke-width="2" vector-effect="non-scaling-stroke"></circle>
+<defs>
+<lineargradient id="chartGrad" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#00FF9C"></stop>
+<stop offset="100%" stop-color="#00FF9C" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+</svg>
+<!-- X-Axis Labels -->
+<div class="absolute -bottom-6 left-0 right-0 flex justify-between text-[10px] text-primary/50 font-mono">
+<span>Mon</span>
+<span>Tue</span>
+<span>Wed</span>
+<span>Thu</span>
+<span>Fri</span>
+<span>Sat</span>
+<span>Sun</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-[#0A1F0E] text-[#C9A84C] font-sans text-xs w-full py-8 mt-auto border-t border-[#C9A84C]/10 flex flex-col md:flex-row justify-between items-center px-12 z-10">
+<div class="mb-4 md:mb-0 text-center md:text-left text-[#C9A84C]/40">
+                © 2024 The DevDragons. Guided by Dharma, Secured by Code.
+            </div>
+<ul class="flex flex-wrap justify-center gap-6">
+<li><a class="text-[#C9A84C]/40 hover:text-[#FF6B35] transition-colors opacity-100 hover:opacity-80" href="#">Vedic Whitepaper</a></li>
+<li><a class="text-[#C9A84C]/40 hover:text-[#FF6B35] transition-colors opacity-100 hover:opacity-80" href="#">Protocol</a></li>
+<li><a class="text-[#C9A84C]/40 hover:text-[#FF6B35] transition-colors opacity-100 hover:opacity-80" href="#">Privacy</a></li>
+<li><a class="text-[#C9A84C]/40 hover:text-[#FF6B35] transition-colors opacity-100 hover:opacity-80" href="#">Audit</a></li>
+</ul>
+</footer>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Add IDs to form inputs for easy access
+    const form = document.querySelector('form.space-y-5');
+    const selects = form?.querySelectorAll('select');
+    const inputs = form?.querySelectorAll('input[type="number"]');
+    const textarea = form?.querySelector('textarea');
+    
+    if (selects?.[0]) selects[0].id = 'process-type';
+    if (inputs?.[0]) inputs[0].id = 'temp-c';
+    if (inputs?.[1]) inputs[1].id = 'duration-hrs';
+    if (inputs?.[2]) inputs[2].id = 'yield-kg';
+    if (textarea) textarea.id = 'notes';
+    
+    // Find the "Sign & Commit to Ledger" button
+    let commitBtn = null;
+    document.querySelectorAll('button').forEach(btn => {
+        if (btn.textContent.includes('Commit')) commitBtn = btn;
+    });
+    if (commitBtn) {
+        commitBtn.addEventListener('click', async (e) => {
+            e.preventDefault();
+            
+            const processType = document.getElementById('process-type')?.value || 'Kwatha';
+            const tempC = parseFloat(document.getElementById('temp-c')?.value) || 25;
+            const durationHrs = parseFloat(document.getElementById('duration-hrs')?.value) || 4;
+            const yieldKg = parseFloat(document.getElementById('yield-kg')?.value) || 12;
+            const notes = document.getElementById('notes')?.value || '';
+            
+            // Show loading
+            const originalHTML = commitBtn.innerHTML;
+            commitBtn.innerHTML = '<span class="material-symbols-outlined animate-spin text-sm">progress_activity</span> Committing...';
+            commitBtn.disabled = true;
+            
+            try {
+                const res = await fetch('/api/batches', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        process_type: processType.split(' ')[0],
+                        temp_c: tempC,
+                        duration_hrs: durationHrs,
+                        yield_kg: yieldKg,
+                        notes: notes,
+                        herb_name: 'Ashwagandha',
+                        source_farm: 'Manual Entry'
+                    })
+                });
+                const data = await res.json();
+                
+                if (data.success) {
+                    // Show success toast
+                    showToast(`✅ Batch ${data.batch.batch_id} committed! Risk: ${data.batch.risk_score}% (${data.batch.status})`, 'success');
+                    // Reset form
+                    if (form) form.reset();
+                } else {
+                    showToast('❌ Failed to commit batch', 'error');
+                }
+            } catch (err) {
+                showToast(`❌ ${err.message}`, 'error');
+            }
+            
+            commitBtn.innerHTML = originalHTML;
+            commitBtn.disabled = false;
+        });
+    }
+});
+
+function showToast(message, type) {
+    const existing = document.getElementById('api-toast');
+    if (existing) existing.remove();
+    
+    const toast = document.createElement('div');
+    toast.id = 'api-toast';
+    const bg = type === 'success' ? 'bg-[#00FF9C]/10 border-[#00FF9C]/30 text-[#00FF9C]' : 'bg-[#FF6B35]/10 border-[#FF6B35]/30 text-[#FF6B35]';
+    toast.className = `fixed bottom-6 right-6 z-50 ${bg} border rounded-lg px-6 py-4 font-body-md shadow-2xl backdrop-blur-sm max-w-md`;
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    
+    setTimeout(() => toast.remove(), 5000);
+}
+</script>
+</body></html>

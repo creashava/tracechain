@@ -1,0 +1,1 @@
+async function e(e){let t=Object.keys(e).sort().reduce((t,n)=>(t[n]=e[n],t),{}),n=JSON.stringify(t),r=new TextEncoder().encode(n),i=await crypto.subtle.digest(`SHA-256`,r);return Array.from(new Uint8Array(i)).map(e=>e.toString(16).padStart(2,`0`)).join(``)}export{e as t};

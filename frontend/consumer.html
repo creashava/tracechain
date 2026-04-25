@@ -1,0 +1,439 @@
+﻿<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Consumer Verification - The DevDragons</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&amp;family=Work+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#14130f",
+                        "surface-bright": "#3b3934",
+                        "error-container": "#93000a",
+                        "tertiary-fixed": "#ffdbd0",
+                        "secondary-fixed": "#56ffa7",
+                        "on-primary-fixed-variant": "#584400",
+                        "on-error-container": "#ffdad6",
+                        "tertiary": "#ffb59d",
+                        "tertiary-container": "#ff8c65",
+                        "surface-container-low": "#1d1c17",
+                        "outline": "#99907e",
+                        "on-secondary-fixed": "#002110",
+                        "on-secondary-container": "#007243",
+                        "on-primary-fixed": "#241a00",
+                        "on-tertiary-fixed-variant": "#832600",
+                        "on-surface": "#e7e2da",
+                        "on-secondary-fixed-variant": "#00522f",
+                        "surface-container-lowest": "#0f0e0a",
+                        "secondary-container": "#19ff9d",
+                        "tertiary-fixed-dim": "#ffb59d",
+                        "primary-fixed-dim": "#e6c364",
+                        "secondary-fixed-dim": "#00e38a",
+                        "surface-tint": "#e6c364",
+                        "secondary": "#f5fff4",
+                        "error": "#ffb4ab",
+                        "surface-container": "#21201b",
+                        "primary-container": "#c9a84c",
+                        "surface-dim": "#14130f",
+                        "on-tertiary": "#5d1900",
+                        "surface-variant": "#36352f",
+                        "on-primary": "#3d2e00",
+                        "outline-variant": "#4d4637",
+                        "inverse-primary": "#755b00",
+                        "primary-fixed": "#ffe08f",
+                        "on-background": "#e7e2da",
+                        "surface": "#14130f",
+                        "surface-container-high": "#2b2a25",
+                        "on-surface-variant": "#d0c5b2",
+                        "on-secondary": "#00391f",
+                        "primary": "#e6c364",
+                        "inverse-on-surface": "#32302b",
+                        "on-primary-container": "#503d00",
+                        "on-tertiary-container": "#772200",
+                        "surface-container-highest": "#36352f",
+                        "on-error": "#690005",
+                        "inverse-surface": "#e7e2da",
+                        "on-tertiary-fixed": "#390c00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "margin": "32px",
+                        "md": "16px",
+                        "unit": "4px",
+                        "lg": "24px",
+                        "container-max": "1280px",
+                        "xl": "40px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Noto Serif"],
+                        "body-md": ["Work Sans"],
+                        "label-sm": ["Work Sans"],
+                        "label-lg": ["Work Sans"],
+                        "body-sm": ["Work Sans"],
+                        "display-lg": ["Noto Serif"],
+                        "body-lg": ["Work Sans"],
+                        "display-md": ["Noto Serif"],
+                        "headline-md": ["Noto Serif"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-md": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["22px", { "lineHeight": "30px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #0A1F0E;
+            background-image: radial-gradient(circle at 50% 50%, rgba(201, 168, 76, 0.03) 0%, transparent 100%);
+        }
+    </style>
+</head>
+<body class="bg-[#0A1F0E] text-on-background min-h-screen flex font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden" style="background-image: radial-gradient(circle at 50% 50%, rgba(201, 168, 76, 0.03) 0%, transparent 100%);">
+<!-- SideNavBar (same as farmer/manufacturer) -->
+<nav class="h-screen w-64 fixed left-0 top-0 border-r border-[#C9A84C]/20 bg-[#0A1F0E] flex flex-col py-6 z-40 hidden md:flex">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-4 mb-2">
+<div class="w-10 h-10 rounded-full border border-[#C9A84C] bg-[#C9A84C]/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-[#C9A84C]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[#C9A84C] font-serif font-bold text-[22px] leading-[30px] truncate w-full">The DevDragons</span>
+<span class="text-[#C9A84C]/60 font-label-sm text-label-sm uppercase tracking-widest truncate w-full">Vedic Blockchain Protocol</span>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto py-4 px-3 flex flex-col gap-2 font-body-md text-sm uppercase tracking-wider" style="scrollbar-width: none;">
+<!-- Nav Items -->
+<a class="flex items-center gap-4 px-4 py-3 rounded text-[#C9A84C]/60 hover:bg-[#C9A84C]/5 hover:text-[#C9A84C] transition-all group cursor-pointer" href="farmer.html">
+<span class="material-symbols-outlined group-hover:translate-x-1 duration-200">agriculture</span>
+<span>Farmer</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded text-[#C9A84C]/60 hover:bg-[#C9A84C]/5 hover:text-[#C9A84C] transition-all group cursor-pointer" href="manufacturer.html">
+<span class="material-symbols-outlined group-hover:translate-x-1 duration-200">factory</span>
+<span>Manufacturer</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded bg-[#C9A84C]/10 text-[#C9A84C] border-r-2 border-[#C9A84C] font-bold transition-all group cursor-pointer" href="consumer.html">
+<span class="material-symbols-outlined group-hover:translate-x-1 duration-200">verified_user</span>
+<span>Consumer</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded text-[#C9A84C]/60 hover:bg-[#C9A84C]/5 hover:text-[#C9A84C] transition-all group cursor-pointer" href="analytics.html">
+<span class="material-symbols-outlined group-hover:translate-x-1 duration-200">monitoring</span>
+<span>Analytics</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded text-[#C9A84C]/60 hover:bg-[#C9A84C]/5 hover:text-[#C9A84C] transition-all group cursor-pointer" href="login.html">
+<span class="material-symbols-outlined group-hover:translate-x-1 duration-200">logout</span>
+<span>Logout</span>
+</a>
+</div>
+<div class="px-6 mt-auto">
+<button class="w-full bg-[#C9A84C] text-[#0A1F0E] font-label-lg text-label-lg py-3 rounded uppercase tracking-widest hover:bg-[#e6c364] transition-colors border border-transparent shadow-[0_0_15px_rgba(201,168,76,0.3)] hover:shadow-[0_0_20px_rgba(201,168,76,0.5)] flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">qr_code_scanner</span>
+                Scan Batch
+            </button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 flex flex-col min-h-screen relative">
+<!-- TopAppBar -->
+<header class="bg-[#0A1F0E] border-b border-[#C9A84C]/20 shadow-[0_4px_20px_rgba(0,0,0,0.5)] flex justify-between items-center h-16 px-8 sticky top-0 z-30">
+<div class="flex items-center gap-4 md:hidden">
+<span class="material-symbols-outlined text-[#C9A84C] cursor-pointer">menu</span>
+<span class="text-xl font-serif font-bold text-[#C9A84C] tracking-widest">The DevDragons</span>
+</div>
+<div class="hidden md:flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm">
+<span>Consumer Network</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-[#C9A84C]">Batch Verification</span>
+</div>
+<div class="flex items-center gap-6">
+<!-- Search -->
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#C9A84C]/50 text-[18px]">search</span>
+<input class="bg-[#0A1F0E] border border-[#C9A84C]/30 text-on-surface font-body-sm text-body-sm pl-10 pr-4 py-1.5 rounded focus:border-[#00FF9C] focus:ring-1 focus:ring-[#00FF9C]/50 focus:outline-none transition-all placeholder:text-[#C9A84C]/30 w-64" placeholder="Search Ledger..." type="text"/>
+</div>
+<button class="hover:text-[#00FF9C] transition-colors cursor-pointer text-[#C9A84C]/70">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</button>
+<button class="hover:text-[#00FF9C] transition-colors cursor-pointer text-[#C9A84C]/70 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-[#00FF9C] rounded-full"></span>
+</button>
+<button class="hover:text-[#00FF9C] transition-colors cursor-pointer text-[#C9A84C]/70">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="flex-1 p-8 flex flex-col items-center overflow-y-auto gap-8">
+<!-- Header Text -->
+<div class="text-center max-w-2xl">
+<h1 class="font-display-md text-display-md text-primary-container mb-md">Verify Authentic Origins</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Trace your botanical assets through the immutable digital ledger. Ensure purity, origin, and dharma.</p>
+</div>
+<!-- Verification Module -->
+<div class="bg-surface-container-low border border-primary-container/20 rounded-xl p-xl w-full max-w-xl flex flex-col gap-lg relative overflow-hidden">
+<!-- Decorative corner elements -->
+<div class="absolute top-0 left-0 w-8 h-8 border-t border-l border-primary-container/40"></div>
+<div class="absolute top-0 right-0 w-8 h-8 border-t border-r border-primary-container/40"></div>
+<div class="absolute bottom-0 left-0 w-8 h-8 border-b border-l border-primary-container/40"></div>
+<div class="absolute bottom-0 right-0 w-8 h-8 border-b border-r border-primary-container/40"></div>
+<!-- Tabs -->
+<div class="flex border-b border-outline-variant">
+<button class="flex-1 py-md font-label-lg text-label-lg text-primary-container border-b-2 border-primary-container text-center">Batch ID</button>
+<button class="flex-1 py-md font-label-lg text-label-lg text-on-surface-variant hover:text-primary-container/80 transition-colors text-center">Scan QR</button>
+</div>
+<!-- Input Area -->
+<div class="flex flex-col gap-md">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider" for="batch-id">Enter Vedic Batch Identifier</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary-container/50">qr_code_2</span>
+<input class="w-full bg-surface border border-primary-container/30 rounded pl-12 pr-4 py-3 font-body-md text-body-md text-on-surface focus:outline-none focus:border-[#00FF9C] focus:ring-1 focus:ring-[#00FF9C]/50 transition-all uppercase tracking-widest shadow-[0_0_10px_rgba(0,255,156,0.1)]" id="batch-id" type="text" value="VD-8472-OM"/>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full bg-primary-container text-on-primary-container font-label-lg text-label-lg py-4 rounded flex justify-center items-center gap-sm hover:bg-primary-fixed transition-colors shadow-[0_0_15px_rgba(201,168,76,0.2)]">
+<span class="material-symbols-outlined">verified</span>
+                Query Ledger
+            </button>
+</div>
+<!-- Verification Result (Simulated Active State) -->
+<div class="w-full max-w-4xl mt-lg flex flex-col gap-lg">
+<!-- Result Header Banner -->
+<div class="bg-[#00522f]/20 border border-[#00FF9C]/30 rounded-lg p-md flex items-center justify-between shadow-[0_0_20px_rgba(0,255,156,0.1)]">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-[#00FF9C]/10 border border-[#00FF9C]/50 flex items-center justify-center">
+<span class="material-symbols-outlined text-[#00FF9C] text-2xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-[#00FF9C]">Asset Verified on Blockchain</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Batch VD-8472-OM â€¢ Hash: 0x7a...9f2b</p>
+</div>
+</div>
+<button class="border border-primary-container text-primary-container hover:bg-primary-container/10 font-label-sm text-label-sm px-6 py-2 rounded transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">print</span>
+                    Print Certificate of Authenticity
+                </button>
+</div>
+<!-- Journey Timeline -->
+<div class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-xl">
+<h3 class="font-headline-lg text-headline-lg text-primary-container mb-xl border-b border-outline-variant/20 pb-sm">Immutable Provenance Record</h3>
+<div class="relative">
+<!-- Vertical Line -->
+<div class="absolute left-6 top-6 bottom-6 w-[2px] bg-outline-variant/30"></div>
+<!-- Timeline Items -->
+<div class="flex flex-col gap-xl">
+<!-- Step 1 -->
+<div class="relative flex gap-lg z-10">
+<div class="w-12 h-12 rounded bg-surface border border-primary-container/50 flex items-center justify-center shrink-0 shadow-[0_0_10px_rgba(0,255,156,0.1)]">
+<span class="material-symbols-outlined text-[#00FF9C]" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<div class="flex-1 bg-surface border border-outline-variant/20 rounded-lg p-md">
+<div class="flex justify-between items-start mb-xs">
+<h4 class="font-label-lg text-label-lg text-on-surface">Sacred Grove Cultivation</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-xs">schedule</span>
+                                        Oct 12, 2023 08:30 UTC
+                                    </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md">Farm: Himalayan Heights Sector 4. Organic certification confirmed.</p>
+<div class="inline-flex items-center gap-xs bg-surface-variant px-2 py-1 rounded text-xs text-outline font-mono">
+<span class="material-symbols-outlined text-[10px]">link</span> Block 1489201
+                                </div>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative flex gap-lg z-10">
+<div class="w-12 h-12 rounded bg-surface border border-primary-container/50 flex items-center justify-center shrink-0 shadow-[0_0_10px_rgba(0,255,156,0.1)]">
+<span class="material-symbols-outlined text-[#00FF9C]" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+</div>
+<div class="flex-1 bg-surface border border-outline-variant/20 rounded-lg p-md">
+<div class="flex justify-between items-start mb-xs">
+<h4 class="font-label-lg text-label-lg text-on-surface">Collector &amp; Transport</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-xs">schedule</span>
+                                        Oct 15, 2023 14:15 UTC
+                                    </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md">Handover to Vedic Logistics Guild. Climate-controlled transport initiated.</p>
+<div class="inline-flex items-center gap-xs bg-surface-variant px-2 py-1 rounded text-xs text-outline font-mono">
+<span class="material-symbols-outlined text-[10px]">link</span> Block 1495332
+                                </div>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="relative flex gap-lg z-10">
+<div class="w-12 h-12 rounded bg-surface border border-primary-container/50 flex items-center justify-center shrink-0 shadow-[0_0_10px_rgba(0,255,156,0.1)]">
+<span class="material-symbols-outlined text-[#00FF9C]" style="font-variation-settings: 'FILL' 1;">precision_manufacturing</span>
+</div>
+<div class="flex-1 bg-surface border border-outline-variant/20 rounded-lg p-md">
+<div class="flex justify-between items-start mb-xs">
+<h4 class="font-label-lg text-label-lg text-on-surface">Refinement &amp; Extraction</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-xs">schedule</span>
+                                        Oct 20, 2023 09:00 UTC
+                                    </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md">Processed at Alchemical Node 7. Purity tests passed at 99.8%.</p>
+<div class="inline-flex items-center gap-xs bg-surface-variant px-2 py-1 rounded text-xs text-outline font-mono">
+<span class="material-symbols-outlined text-[10px]">link</span> Block 1508991
+                                </div>
+</div>
+</div>
+<!-- Step 4 (Current) -->
+<div class="relative flex gap-lg z-10">
+<div class="w-12 h-12 rounded bg-primary-container/20 border border-primary-container flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(201,168,76,0.3)]">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+<div class="flex-1 bg-surface border border-primary-container/40 rounded-lg p-md relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-r from-primary-container/5 to-transparent"></div>
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-xs">
+<h4 class="font-label-lg text-label-lg text-primary-container">Consumer Verification</h4>
+<span class="font-label-sm text-label-sm text-[#00FF9C] flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-[#00FF9C] animate-pulse"></span>
+                                            Current Status
+                                        </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Asset authentic and sealed. You are the final custodian.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="bg-[#0A1F0E] text-[#C9A84C] font-sans text-xs w-full py-8 mt-auto border-t border-[#C9A84C]/10 flex flex-col md:flex-row justify-between items-center px-12 shrink-0">
+<div class="mb-4 md:mb-0">
+            &copy; 2024 The DevDragons. Guided by Dharma, Secured by Code.
+        </div>
+<nav class="flex items-center gap-lg">
+<a class="text-[#C9A84C]/40 hover:text-[#FF6B35] transition-colors" href="#">Vedic Whitepaper</a>
+<a class="text-[#C9A84C]/40 hover:text-[#FF6B35] transition-colors" href="#">Protocol</a>
+<a class="text-[#C9A84C]/40 hover:text-[#FF6B35] transition-colors" href="#">Privacy</a>
+<a class="text-[#C9A84C]/40 hover:text-[#FF6B35] transition-colors" href="#">Audit</a>
+</nav>
+</footer>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Hide the static result section initially
+    const resultSection = document.querySelector('.max-w-4xl.mt-lg');
+    if (resultSection) resultSection.style.display = 'none';
+    
+    // Find the "Query Ledger" button
+    const queryBtn = document.querySelector('button.bg-primary-container');
+    const batchInput = document.getElementById('batch-id');
+    
+    if (queryBtn) {
+        queryBtn.addEventListener('click', async () => {
+            const batchId = batchInput?.value?.trim();
+            if (!batchId) {
+                showConsumerToast('Please enter a Batch ID', 'error');
+                return;
+            }
+            
+            // Show loading
+            const originalHTML = queryBtn.innerHTML;
+            queryBtn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span> Querying Ledger...';
+            queryBtn.disabled = true;
+            
+            try {
+                const res = await fetch(`/api/batches/${encodeURIComponent(batchId)}`);
+                
+                if (!res.ok) {
+                    const err = await res.json();
+                    throw new Error(err.detail || 'Batch not found');
+                }
+                
+                const data = await res.json();
+                const b = data.batch;
+                
+                if (resultSection) {
+                    resultSection.style.display = 'flex';
+                    
+                    // Update the result header
+                    const resultHeader = resultSection.querySelector('h2');
+                    const resultSub = resultSection.querySelector('p');
+                    const resultIcon = resultSection.querySelector('.material-symbols-outlined');
+                    
+                    if (b.status === 'CLEAN') {
+                        if (resultHeader) resultHeader.textContent = 'Asset Verified on Blockchain';
+                        if (resultHeader) resultHeader.className = 'font-headline-md text-headline-md text-[#00FF9C]';
+                        if (resultIcon) { resultIcon.textContent = 'check_circle'; resultIcon.className = 'material-symbols-outlined text-[#00FF9C] text-2xl'; }
+                    } else if (b.status === 'SUSPICIOUS') {
+                        if (resultHeader) resultHeader.textContent = 'Batch Under Review';
+                        if (resultHeader) resultHeader.className = 'font-headline-md text-headline-md text-[#FFA500]';
+                        if (resultIcon) { resultIcon.textContent = 'warning'; resultIcon.className = 'material-symbols-outlined text-[#FFA500] text-2xl'; }
+                    } else {
+                        if (resultHeader) resultHeader.textContent = 'High Risk â€” Anomaly Detected';
+                        if (resultHeader) resultHeader.className = 'font-headline-md text-headline-md text-[#FF6B35]';
+                        if (resultIcon) { resultIcon.textContent = 'error'; resultIcon.className = 'material-symbols-outlined text-[#FF6B35] text-2xl'; }
+                    }
+                    
+                    if (resultSub) resultSub.textContent = `Batch ${b.batch_id} â€¢ Hash: ${b.block_hash} â€¢ Risk: ${b.risk_score}%`;
+                    
+                    // Update timeline with actual batch data
+                    const timelineH4s = resultSection.querySelectorAll('h4');
+                    const timelinePs = resultSection.querySelectorAll('.font-body-sm.text-body-sm');
+                    
+                    if (timelineH4s[0]) timelineH4s[0].textContent = `Source: ${b.source_farm}`;
+                    if (timelinePs[0]) timelinePs[0].textContent = `Herb: ${b.herb_name} â€¢ Batch Size: ${b.batch_size_kg} kg â€¢ Days Since Harvest: ${b.days_since_harvest}`;
+                    
+                    if (timelineH4s[1]) timelineH4s[1].textContent = `Transit & Collection`;
+                    if (timelinePs[1]) timelinePs[1].textContent = `Distance: ${b.gps_distance_km} km â€¢ Transit Time: ${b.transit_time_hrs} hrs â€¢ Weight Change: ${b.weight_change_pct}%`;
+                    
+                    if (timelineH4s[2]) timelineH4s[2].textContent = `Processing: ${b.process_type}`;
+                    if (timelinePs[2]) timelinePs[2].textContent = `Duration: ${b.processing_time_hrs} hrs â€¢ Temp Deviation: ${b.temp_deviation_c}Â°C â€¢ Status: ${b.status}`;
+                }
+                
+            } catch (err) {
+                if (resultSection) resultSection.style.display = 'none';
+                showConsumerToast(err.message, 'error');
+            }
+            
+            queryBtn.innerHTML = originalHTML;
+            queryBtn.disabled = false;
+        });
+    }
+});
+
+function showConsumerToast(message, type) {
+    const existing = document.getElementById('consumer-toast');
+    if (existing) existing.remove();
+    
+    const toast = document.createElement('div');
+    toast.id = 'consumer-toast';
+    const bg = type === 'success' ? 'bg-[#00FF9C]/10 border-[#00FF9C]/30 text-[#00FF9C]' : 'bg-[#FF6B35]/10 border-[#FF6B35]/30 text-[#FF6B35]';
+    toast.className = `fixed bottom-6 right-6 z-50 ${bg} border rounded-lg px-6 py-4 font-body-md shadow-2xl backdrop-blur-sm max-w-md`;
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 4000);
+}
+</script>
+</body></html>

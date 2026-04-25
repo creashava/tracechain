@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: ayurchain-unified
+    env: python
+    buildCommand: |
+      pip install -r backend/requirements.txt
+      # The frontend is already built into backend/static
+      # and will be served by the FastAPI application.
+    startCommand: gunicorn -k uvicorn.workers.UvicornWorker --chdir backend main:app --bind 0.0.0.0:$PORT
+    plan: free
+    region: oregon
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.0
