@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Profile – TraceChain</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Skip navigation link for keyboard users -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header role="banner">
+    <nav aria-label="Main navigation">
+      <a href="/" class="nav-logo" aria-label="TraceChain home">
+        <span aria-hidden="true">🔗</span> TraceChain
+      </a>
+      <ul class="nav-list" role="list">
+        <li><a href="#" aria-current="page">Profile</a></li>
+        <li><a href="#">Dashboard</a></li>
+        <li><a href="#">Settings</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Status announcements for assistive technologies -->
+    <div
+      id="status-region"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      class="sr-only"
+    ></div>
+
+    <section aria-labelledby="profile-heading" class="profile-section">
+      <h1 id="profile-heading">User Profile</h1>
+
+      <!-- Profile avatar and identity -->
+      <div class="profile-card">
+        <div class="avatar-wrapper">
+          <img
+            id="profile-avatar"
+            src="https://www.gravatar.com/avatar/?d=identicon&s=120"
+            alt="Profile picture for Alex Johnson"
+            class="avatar"
+            width="120"
+            height="120"
+          />
+          <button
+            type="button"
+            class="btn btn-icon avatar-edit-btn"
+            aria-label="Change profile picture"
+            aria-describedby="avatar-hint"
+          >
+            <span aria-hidden="true">✏️</span>
+          </button>
+          <p id="avatar-hint" class="sr-only">
+            Activating this button opens a file picker to replace your profile picture.
+          </p>
+        </div>
+
+        <div class="profile-identity">
+          <p class="profile-name">Alex Johnson</p>
+          <p class="profile-role">Blockchain Analyst</p>
+          <p class="profile-joined">
+            <span class="label">Member since</span>
+            <time datetime="2023-06-15">June 15, 2023</time>
+          </p>
+        </div>
+      </div>
+
+      <!-- Edit profile form -->
+      <form
+        id="profile-form"
+        class="profile-form"
+        aria-labelledby="form-heading"
+        novalidate
+      >
+        <h2 id="form-heading">Edit Profile Information</h2>
+
+        <fieldset>
+          <legend>Personal details</legend>
+
+          <div class="form-group">
+            <label for="first-name">First name <span aria-hidden="true" class="required-mark">*</span></label>
+            <span id="first-name-hint" class="field-hint">As it appears on your account</span>
+            <input
+              type="text"
+              id="first-name"
+              name="firstName"
+              value="Alex"
+              autocomplete="given-name"
+              aria-required="true"
+              aria-describedby="first-name-hint first-name-error"
+              class="form-input"
+            />
+            <span id="first-name-error" class="field-error" role="alert" aria-live="assertive"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="last-name">Last name <span aria-hidden="true" class="required-mark">*</span></label>
+            <span id="last-name-hint" class="field-hint">As it appears on your account</span>
+            <input
+              type="text"
+              id="last-name"
+              name="lastName"
+              value="Johnson"
+              autocomplete="family-name"
+              aria-required="true"
+              aria-describedby="last-name-hint last-name-error"
+              class="form-input"
+            />
+            <span id="last-name-error" class="field-error" role="alert" aria-live="assertive"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email address <span aria-hidden="true" class="required-mark">*</span></label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              value="alex.johnson@example.com"
+              autocomplete="email"
+              aria-required="true"
+              aria-describedby="email-error"
+              class="form-input"
+            />
+            <span id="email-error" class="field-error" role="alert" aria-live="assertive"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="bio">Bio</label>
+            <span id="bio-hint" class="field-hint">
+              Briefly describe yourself (max 200 characters).
+            </span>
+            <textarea
+              id="bio"
+              name="bio"
+              rows="4"
+              maxlength="200"
+              aria-describedby="bio-hint bio-count"
+              class="form-input"
+            >Blockchain analyst specialising in on-chain data tracing and smart contract auditing.</textarea>
+            <span id="bio-count" class="char-count" aria-live="polite">
+              <span id="bio-count-num">91</span>/200 characters
+            </span>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Preferences</legend>
+
+          <div class="form-group">
+            <label for="timezone">Timezone</label>
+            <select
+              id="timezone"
+              name="timezone"
+              autocomplete="off"
+              class="form-input"
+            >
+              <option value="UTC-12">UTC-12:00 – Baker Island</option>
+              <option value="UTC-8">UTC-08:00 – Pacific Time (US &amp; Canada)</option>
+              <option value="UTC-5">UTC-05:00 – Eastern Time (US &amp; Canada)</option>
+              <option value="UTC+0" selected>UTC+00:00 – London</option>
+              <option value="UTC+1">UTC+01:00 – Central European Time</option>
+              <option value="UTC+8">UTC+08:00 – Beijing, Singapore</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <p id="notifications-label" class="group-label">Email notifications</p>
+            <div role="group" aria-labelledby="notifications-label" class="checkbox-group">
+              <div class="checkbox-item">
+                <input
+                  type="checkbox"
+                  id="notify-security"
+                  name="notifySecurity"
+                  checked
+                  class="checkbox-input"
+                />
+                <label for="notify-security">Security alerts</label>
+              </div>
+              <div class="checkbox-item">
+                <input
+                  type="checkbox"
+                  id="notify-updates"
+                  name="notifyUpdates"
+                  checked
+                  class="checkbox-input"
+                />
+                <label for="notify-updates">Product updates</label>
+              </div>
+              <div class="checkbox-item">
+                <input
+                  type="checkbox"
+                  id="notify-marketing"
+                  name="notifyMarketing"
+                  class="checkbox-input"
+                />
+                <label for="notify-marketing">Marketing &amp; promotions</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <p id="theme-label" class="group-label">Colour theme</p>
+            <div role="radiogroup" aria-labelledby="theme-label" class="radio-group">
+              <div class="radio-item">
+                <input
+                  type="radio"
+                  id="theme-system"
+                  name="theme"
+                  value="system"
+                  checked
+                  class="radio-input"
+                />
+                <label for="theme-system">System default</label>
+              </div>
+              <div class="radio-item">
+                <input
+                  type="radio"
+                  id="theme-light"
+                  name="theme"
+                  value="light"
+                  class="radio-input"
+                />
+                <label for="theme-light">Light</label>
+              </div>
+              <div class="radio-item">
+                <input
+                  type="radio"
+                  id="theme-dark"
+                  name="theme"
+                  value="dark"
+                  class="radio-input"
+                />
+                <label for="theme-dark">Dark</label>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-actions" role="group" aria-label="Form actions">
+          <button type="submit" class="btn btn-primary">
+            Save changes
+          </button>
+          <button type="reset" class="btn btn-secondary">
+            Discard changes
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Danger zone -->
+    <section aria-labelledby="danger-heading" class="danger-section">
+      <h2 id="danger-heading">Danger zone</h2>
+      <div class="danger-card">
+        <div class="danger-info">
+          <h3>Delete account</h3>
+          <p>
+            Once you delete your account, all associated data will be permanently
+            removed and cannot be recovered.
+          </p>
+        </div>
+        <button
+          type="button"
+          id="delete-account-btn"
+          class="btn btn-danger"
+          aria-describedby="delete-warning"
+        >
+          Delete my account
+        </button>
+      </div>
+      <p id="delete-warning" class="sr-only">
+        Warning: this action is irreversible. You will be asked to confirm before proceeding.
+      </p>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <p>&copy; 2026 TraceChain. All rights reserved.</p>
+  </footer>
+
+  <!-- Delete account confirmation dialog -->
+  <div
+    id="confirm-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="dialog-title"
+    aria-describedby="dialog-desc"
+    class="dialog"
+    hidden
+  >
+    <div class="dialog-inner">
+      <h2 id="dialog-title">Confirm account deletion</h2>
+      <p id="dialog-desc">
+        Are you sure you want to permanently delete your account? This action
+        cannot be undone.
+      </p>
+      <div class="dialog-actions" role="group" aria-label="Confirmation options">
+        <button type="button" id="dialog-confirm" class="btn btn-danger">
+          Yes, delete my account
+        </button>
+        <button type="button" id="dialog-cancel" class="btn btn-secondary">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="dialog-backdrop" class="dialog-backdrop" hidden aria-hidden="true"></div>
+
+  <script src="profile.js"></script>
+</body>
+</html>
